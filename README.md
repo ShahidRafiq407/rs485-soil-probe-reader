@@ -17,3 +17,26 @@ flowchart TD
 
 - Modbus RTU handles probe communication.
 - The controller formats measurement values and forwards them through BLE notifications.
+
+## Pin assignments
+
+| Board | Signal | Pin | Notes |
+| --- | --- | --- | --- |
+| ESP32-S3 DevKitC-1 | UART2 receive | GPIO18 | Controller-side RS-485 transceiver logic. |
+| ESP32-S3 DevKitC-1 | UART2 transmit | GPIO17 | Controller-side RS-485 transceiver logic. |
+| ESP32-S3 DevKitC-1 | RS-485 direction control | GPIO16 | Firmware drives the transceiver DE/RE direction line. |
+
+## Setup and verification
+
+1. Build the ESP32-S3 PlatformIO project and identify the probe revision used for testing.
+2. Use the controller serial output to verify that the probe responds before opening the BLE interface.
+3. Subscribe to the BLE measurement notifications and compare the result with the serial reading.
+
+## Configuration notes
+
+- Pin source: src/main.cpp, SHA-256 prefix bb2cb58e4b98. UART2 is initialized at 4800 baud, 8N1 in this firmware revision.
+
+## Source files
+
+- [source/platformio.ini](source/platformio.ini)
+- [source/src/main.cpp](source/src/main.cpp)
