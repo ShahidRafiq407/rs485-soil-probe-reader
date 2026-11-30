@@ -18,6 +18,15 @@ flowchart TD
 - Modbus RTU handles probe communication.
 - The controller formats measurement values and forwards them through BLE notifications.
 
+## Components
+
+| Component | Use | Verified model or detail |
+| --- | --- | --- |
+| ESP32-S3 DevKitC-1 | Polls the probe and exposes BLE notifications | PlatformIO esp32-s3-devkitc-1 target |
+| JXCT 7-in-1 soil probe | Provides multiparameter soil readings | Modbus RTU device |
+| Half-duplex RS-485 transceiver | Connects UART2 to the probe bus | Direction controlled with a GPIO |
+| Bluetooth Low Energy client | Receives formatted readings | Notification subscriber |
+
 ## Pin assignments
 
 | Board | Signal | Pin | Notes |
@@ -38,5 +47,16 @@ flowchart TD
 
 ## Source files
 
+- [source/firmware/platformio.ini](source/firmware/platformio.ini)
+- [source/firmware/src/main.cpp](source/firmware/src/main.cpp)
 - [source/platformio.ini](source/platformio.ini)
 - [source/src/main.cpp](source/src/main.cpp)
+
+## Release notes
+
+- The supplied firmware polls the Modbus soil probe and exposes the values over BLE. Start by checking the returned measurement keys on a nearby BLE client.
+
+## Project images
+
+![Original bench footage showing the soil probe in a test sample.](assets/images/soil-probe-test.webp)
+*Original bench footage showing the soil probe in a test sample.*
