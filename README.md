@@ -2,7 +2,7 @@
 
 ESP32-S3 firmware that polls a multiparameter soil probe over RS-485 and sends the readings to a nearby device over Bluetooth Low Energy.
 
-**Full build guide:** wiring, parts list, firmware notes and bench photos are in the [complete RS-485 Soil Probe Reader guide on SMB Robotics](https://smbrobotic.com/robotics-build-guides/rs-485-soil-probe-reader/).
+**Full build guide:** wiring, parts list, firmware notes and bench photos are in the [complete RS-485 Soil Probe Reader guide on SMB Robotics](https://smbrobotic.com/robotics-build-guides/soil-npk-sensor/).
 
 **Stage** · Firmware prototype
 
